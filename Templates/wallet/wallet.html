@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}<title>My Wallet - AgriConnect</title>{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="text-success fw-bold mb-4">My Wallet</h2>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm border-0 rounded-3 text-center">
+        <h6 class="text-muted mb-1">Wallet Balance</h6>
+        <h3 class="fw-bold text-success">Ksh {{ wallet.balance if wallet else 0 }}</h3>
+      </div>
+    </div>
+    <div class="col-md-6 d-flex align-items-center justify-content-center">
+      <div>
+        <a href="{{ url_for('wallet.topup') }}" class="btn btn-primary me-2">Top Up</a>
+        <a href="{{ url_for('wallet.withdraw') }}" class="btn btn-outline-danger">Withdraw</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 rounded-3">
+    <div class="card-header bg-white">
+      <h5 class="fw-bold mb-0">Recent Transactions</h5>
+    </div>
+    <div class="card-body">
+      {% if transactions %}
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in transactions %}
+            <tr>
+              <td>{{ t.id }}</td>
+              <td>{{ t.transaction_type|capitalize }}</td>
+              <td>
+                {% if t.amount < 0 %}
+                  <span class="text-danger">-Ksh {{ t.amount|abs }}</span>
+                {% else %}
+                  <span class="text-success">Ksh {{ t.amount }}</span>
+                {% endif %}
+              </td>
+              <td><span class="badge bg-success">{{ t.status }}</span></td>
+              <td>{{ t.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="text-muted text-center mb-0">No transactions yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

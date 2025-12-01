@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}<title>Analytics</title>{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Analytics Dashboard</h2>
+  <canvas id="transactionsChart" height="100"></canvas>
+  <canvas id="cropsChart" class="mt-5" height="100"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('{{ url_for("admin.analytics_data") }}')
+  .then(response => response.json())
+  .then(data => {
+    const ctx1 = document.getElementById('transactionsChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: data.monthly.labels,
+        datasets: [{
+          label: 'Monthly Transaction Volume',
+          data: data.monthly.data,
+          borderWidth: 2,
+          borderColor: 'green',
+          fill: false
+        }]
+      }
+    });
+
+    const ctx2 = document.getElementById('cropsChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: data.crops.labels,
+        datasets: [{
+          label: 'Top Crops by Transactions',
+          data: data.crops.data,
+          backgroundColor: 'rgba(75, 192, 192, 0.6)'
+        }]
+      }
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}<title>Top Up Wallet - AgriConnect</title>{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="text-primary fw-bold mb-4">Top Up Wallet</h2>
+
+  <div class="card shadow-sm border-0 rounded-3 p-4">
+    <form method="POST" action="#">
+      <div class="mb-3">
+        <label for="amount" class="form-label">Amount (Ksh)</label>
+        <input type="number" id="amount" name="amount" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">M-Pesa Phone Number</label>
+        <input type="text" id="phone" name="phone" class="form-control" placeholder="07XXXXXXXX" required>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Proceed to Top Up</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

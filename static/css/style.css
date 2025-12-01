@@ -1,0 +1,177 @@
+/* AgriConnect E-commerce Styles */
+
+:root {
+    --primary-color: #28a745;
+    --secondary-color: #218838;
+    --accent-color: #1e7e34;
+    --light-green: #f8f9fa;
+    --text-dark: #343a40;
+    --text-light: #f8f9fa;
+    --shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    --hover-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('../image/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    color: var(--text-light);
+}
+
+/* Navigation */
+.navbar {
+    background-color: transparent;
+    transition: 0.3s;
+}
+
+.navbar.scrolled {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.navbar.scrolled .nav-link {
+    color: var(--text-dark) !important;
+}
+
+/* Buttons */
+.btn-custom {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 2px solid var(--primary-color);
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+/* Feature Cards */
+.feature-card {
+    border: none;
+    border-radius: 15px;
+    transition: 0.3s;
+    height: 100%;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+/* Testimonials */
+.testimonial-section {
+    background-color: #f8f9fa;
+    padding: 80px 0;
+}
+
+.testimonial-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: var(--text-light);
+    padding: 60px 0 20px;
+}
+
+footer a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        height: auto;
+        padding: 100px 0;
+    }
+    
+    .navbar {
+        background-color: white;
+    }
+    
+    .nav-link {
+        color: var(--text-dark) !important;
+    }
+    
+    .testimonial-card {
+        margin: 10px 0;
+    }
+    
+    .btn-custom {
+        margin: 5px 0;
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}

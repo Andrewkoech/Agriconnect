@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block sidebar %}
+  {% include "farmer/sidebar.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">My Sales Transactions</h2>
+
+  {% if transactions %}
+  <table class="table table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Buyer</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Total Price</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ tx.buyer_name }}</td>
+        <td>{{ tx.product_name }}</td>
+        <td>{{ tx.quantity }}</td>
+        <td>Ksh {{ tx.total_price }}</td>
+        <td>
+          {% if tx.status == 'completed' %}
+            <span class="badge bg-success">Completed</span>
+          {% elif tx.status == 'pending' %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% else %}
+            <span class="badge bg-secondary">{{ tx.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="alert alert-info">No transactions yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

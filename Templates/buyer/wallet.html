@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}<title>Wallet</title>{% endblock %}
+{% block content %}
+<div class="d-flex">
+  {% include 'buyer/sidebar.html' %}
+  <div class="flex-grow-1 p-4">
+    <h3>My Wallet</h3>
+    <div class="card p-3">
+      <p><strong>Balance:</strong> Ksh {{ wallet.balance }}</p>
+      <a href="#" class="btn btn-success">Top Up</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

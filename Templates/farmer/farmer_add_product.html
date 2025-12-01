@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - AgriConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .page-title {
+        background: linear-gradient(135deg, #2d7a3e, #4caf50);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px;
+        transition: all 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.15);
+    }
+
+    .image-upload-area {
+        border: 3px dashed #e0e0e0;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: #fafafa;
+    }
+
+    .image-upload-area:hover {
+        border-color: #4caf50;
+        background: #f1f8f4;
+    }
+
+    .image-upload-area.dragover {
+        border-color: #4caf50;
+        background: #e8f5e9;
+    }
+
+    .preview-container {
+        margin-top: 20px;
+        display: none;
+    }
+
+    .preview-image {
+        max-width: 100%;
+        height: 300px;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #2d7a3e, #4caf50);
+        border: none;
+        padding: 15px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    .info-card {
+        background: #e3f2fd;
+        border-left: 4px solid #2196F3;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+    }
+
+    .char-counter {
+        font-size: 12px;
+        color: #999;
+        float: right;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="text-center mb-4">
+        <h2 class="page-title">
+            <i class="fas fa-plus-circle"></i> Add New Product
+        </h2>
+        <p class="text-muted">List your produce for buyers to discover</p>
+    </div>
+
+    <div class="info-card">
+        <i class="fas fa-info-circle"></i>
+        <strong>Important:</strong> Your product will be reviewed by our admin team before it appears in the marketplace.
+    </div>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data" id="productForm">
+            <!-- Product Name -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-seedling text-success"></i> Crop/Product Name *
+                </label>
+                <input type="text" class="form-control" name="crop_name" required 
+                       placeholder="e.g., Maize, Tomatoes, Potatoes" maxlength="100">
+                <small class="text-muted">Enter the name of your produce</small>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-align-left text-success"></i> Description
+                </label>
+                <textarea class="form-control" name="description" rows="4" 
+                          placeholder="Describe your product quality, variety, etc." 
+                          maxlength="500" id="description"></textarea>
+                <span class="char-counter"><span id="charCount">0</span>/500</span>
+            </div>
+
+            <!-- Quantity and Unit -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <i class="fas fa-boxes text-success"></i> Quantity Available *
+                    </label>
+                    <div class="position-relative">
+                        <input type="number" class="form-control" name="quantity" required 
+                               min="0.1" step="0.1" placeholder="e.g., 100">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <i class="fas fa-balance-scale text-success"></i> Unit *
+                    </label>
+                    <select class="form-select" name="unit" required>
+                        <option value="">Select unit</option>
+                        <option value="kg" selected>Kilograms (kg)</option>
+                        <option value="bags">Bags</option>
+                        <option value="tonnes">Tonnes</option>
+                        <option value="pieces">Pieces</option>
+                        <option value="litres">Litres</option>
+                        <option value="crates">Crates</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-tag text-success"></i> Price per Unit (Ksh) *
+                </label>
+                <div class="position-relative">
+                    <input type="number" class="form-control" name="price_per_unit" required 
+                           min="1" step="0.01" placeholder="e.g., 3000">
+                    <span class="input-icon">Ksh</span>
+                </div>
+                <small class="text-muted">Set a competitive price for your produce</small>
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-map-marker-alt text-success"></i> Location *
+                </label>
+                <input type="text" class="form-control" name="location" required 
+                       placeholder="e.g., Nakuru, Kenya" value="{{ current_user.location }}">
+                <small class="text-muted">Where is the produce located?</small>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-camera text-success"></i> Product Image
+                </label>
+                <div class="image-upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt fa-3x text-success mb-3"></i>
+                    <h5>Click to upload or drag & drop</h5>
+                    <p class="text-muted mb-0">PNG, JPG or JPEG (Max 5MB)</p>
+                    <input type="file" class="d-none" name="image" id="imageInput" 
+                           accept="image/png,image/jpg,image/jpeg">
+                </div>
+                <div class="preview-container" id="previewContainer">
+                    <img id="imagePreview" class="preview-image" alt="Preview">
+                    <button type="button" class="btn btn-sm btn-danger mt-2" onclick="removeImage()">
+                        <i class="fas fa-times"></i> Remove Image
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="d-flex gap-3 justify-content-center mt-5">
+                <a href="{{ url_for('farmer.products') }}" class="btn btn-outline-secondary px-4">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-submit text-white px-5">
+                    <i class="fas fa-check-circle"></i> Add Product
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Image upload handling
+const uploadArea = document.getElementById('uploadArea');
+const imageInput = document.getElementById('imageInput');
+const previewContainer = document.getElementById('previewContainer');
+const imagePreview = document.getElementById('imagePreview');
+
+// Click to upload
+uploadArea.addEventListener('click', () => imageInput.click());
+
+// File selection
+imageInput.addEventListener('change', handleFileSelect);
+
+// Drag and drop
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+        handleFile(file);
+    }
+});
+
+function handleFileSelect(e) {
+    const file = e.target.files[0];
+    if (file) {
+        handleFile(file);
+    }
+}
+
+function handleFile(file) {
+    // Check file size (5MB max)
+    if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be less than 5MB');
+        return;
+    }
+
+    // Preview image
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        imagePreview.src = e.target.result;
+        uploadArea.style.display = 'none';
+        previewContainer.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeImage() {
+    imageInput.value = '';
+    imagePreview.src = '';
+    uploadArea.style.display = 'block';
+    previewContainer.style.display = 'none';
+}
+
+// Character counter for description
+const description = document.getElementById('description');
+const charCount = document.getElementById('charCount');
+
+description.addEventListener('input', () => {
+    charCount.textContent = description.value.length;
+});
+
+// Form validation
+const form = document.getElementById('productForm');
+form.addEventListener('submit', function(e) {
+    const quantity = parseFloat(form.quantity.value);
+    const price = parseFloat(form.price_per_unit.value);
+    
+    if (quantity <= 0) {
+        e.preventDefault();
+        alert('Quantity must be greater than 0');
+        return;
+    }
+    
+    if (price <= 0) {
+        e.preventDefault();
+        alert('Price must be greater than 0');
+        return;
+    }
+    
+    // Show loading state
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding Product...';
+    submitBtn.disabled = true;
+});
+
+// Auto-fill location from user profile
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate form elements
+    const formGroups = document.querySelectorAll('.mb-4');
+    formGroups.forEach((group, index) => {
+        group.style.opacity = '0';
+        group.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            group.style.transition = 'all 0.5s ease';
+            group.style.opacity = '1';
+            group.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+
+// Real-time price calculation
+const quantityInput = form.querySelector('input[name="quantity"]');
+const priceInput = form.querySelector('input[name="price_per_unit"]');
+
+function updateTotalValue() {
+    const quantity = parseFloat(quantityInput.value) || 0;
+    const price = parseFloat(priceInput.value) || 0;
+    const total = quantity * price;
+    
+    // You can add a total value display here if needed
+}
+
+quantityInput.addEventListener('input', updateTotalValue);
+priceInput.addEventListener('input', updateTotalValue);
+</script>
+{% endblock %}

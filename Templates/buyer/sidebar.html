@@ -1,0 +1,33 @@
+<div class="sidebar py-3">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'buyer.dashboard' %}active{% endif %}" 
+               href="{{ url_for('buyer.dashboard') }}">
+                <i class="fas fa-home me-2"></i> Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'buyer.browse_products' %}active{% endif %}" 
+               href="{{ url_for('buyer.browse_products') }}">
+                <i class="fas fa-shopping-basket me-2"></i> Browse Products
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'buyer.my_requests' %}active{% endif %}" 
+               href="{{ url_for('buyer.my_requests') }}">
+                <i class="fas fa-shopping-cart me-2"></i> My Requests
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'buyer.transactions' %}active{% endif %}" 
+               href="{{ url_for('buyer.transactions') }}">
+                <i class="fas fa-history me-2"></i> Transactions
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('wallet.index') }}">
+                <i class="fas fa-wallet me-2"></i> My Wallet
+            </a>
+        </li>
+    </ul>
+</div>

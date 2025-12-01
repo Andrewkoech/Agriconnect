@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}<title>Admin Dashboard</title>{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <div class="row">
+    <div class="col-md-3 mb-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5>Farmers</h5>
+          <h3>{{ total_farmers }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5>Buyers</h5>
+          <h3>{{ total_buyers }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5>Products</h5>
+          <h3>{{ total_products }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5>Transactions</h5>
+          <h3>{{ total_transactions }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mt-5">Recent Users</h4>
+  <ul>
+    {% for user in recent_users %}
+      <li>{{ user.username }} ({{ user.role }})</li>
+    {% else %}
+      <li>No recent users.</li>
+    {% endfor %}
+  </ul>
+
+  <h4 class="mt-4">Top Crops</h4>
+  <ul>
+    {% for crop, count in top_crops %}
+      <li>{{ crop }} - {{ count }} sales</li>
+    {% else %}
+      <li>No crop data available.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

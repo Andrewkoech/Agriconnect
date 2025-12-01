@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - AgriConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .page-title {
+        background: linear-gradient(135deg, #2d7a3e, #4caf50);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px;
+        transition: all 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.15);
+    }
+
+    .current-image {
+        max-width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .image-upload-area {
+        border: 3px dashed #e0e0e0;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: #fafafa;
+    }
+
+    .image-upload-area:hover {
+        border-color: #4caf50;
+        background: #f1f8f4;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #2d7a3e, #4caf50);
+        border: none;
+        padding: 15px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="text-center mb-4">
+        <h2 class="page-title">
+            <i class="fas fa-edit"></i> Edit Product
+        </h2>
+        <p class="text-muted">Update your product details</p>
+        <span class="status-badge {% if product.status == 'approved' %}bg-success text-white{% elif product.status == 'pending' %}bg-warning text-dark{% else %}bg-danger text-white{% endif %}">
+            Status: {{ product.status|upper }}
+        </span>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data" id="editForm">
+            <!-- Product Name -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-seedling text-success"></i> Crop/Product Name *
+                </label>
+                <input type="text" class="form-control" name="crop_name" required 
+                       value="{{ product.crop_name }}" maxlength="100">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-align-left text-success"></i> Description
+                </label>
+                <textarea class="form-control" name="description" rows="4" 
+                          maxlength="500" id="description">{{ product.description }}</textarea>
+                <span class="text-muted float-end">
+                    <span id="charCount">{{ product.description|length if product.description else 0 }}</span>/500
+                </span>
+            </div>
+
+            <!-- Quantity and Unit -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <i class="fas fa-boxes text-success"></i> Quantity Available *
+                    </label>
+                    <input type="number" class="form-control" name="quantity" required 
+                           min="0.1" step="0.1" value="{{ product.quantity }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <i class="fas fa-balance-scale text-success"></i> Unit *
+                    </label>
+                    <select class="form-select" name="unit" required>
+                        <option value="kg" {% if product.unit == 'kg' %}selected{% endif %}>Kilograms (kg)</option>
+                        <option value="bags" {% if product.unit == 'bags' %}selected{% endif %}>Bags</option>
+                        <option value="tonnes" {% if product.unit == 'tonnes' %}selected{% endif %}>Tonnes</option>
+                        <option value="pieces" {% if product.unit == 'pieces' %}selected{% endif %}>Pieces</option>
+                        <option value="litres" {% if product.unit == 'litres' %}selected{% endif %}>Litres</option>
+                        <option value="crates" {% if product.unit == 'crates' %}selected{% endif %}>Crates</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-tag text-success"></i> Price per Unit (Ksh) *
+                </label>
+                <input type="number" class="form-control" name="price_per_unit" required 
+                       min="1" step="0.01" value="{{ product.price_per_unit }}">
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-map-marker-alt text-success"></i> Location *
+                </label>
+                <input type="text" class="form-control" name="location" required 
+                       value="{{ product.location }}">
+            </div>
+
+            <!-- Current Image -->
+            {% if product.image_url %}
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-image text-success"></i> Current Image
+                </label>
+                <div class="text-center mb-3">
+                    <img src="{{ url_for('static', filename=product.image_url) }}" 
+                         class="current-image" alt="{{ product.crop_name }}">
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Change Image -->
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-camera text-success"></i> Change Image (Optional)
+                </label>
+                <div class="image-upload-area" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-success mb-2"></i>
+                    <p class="mb-0">Click to upload new image</p>
+                    <small class="text-muted">PNG, JPG or JPEG (Max 5MB)</small>
+                    <input type="file" class="d-none" name="image" id="imageInput" 
+                           accept="image/png,image/jpg,image/jpeg">
+                </div>
+                <div id="newPreview" class="mt-3 text-center" style="display: none;">
+                    <img id="previewImage" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                    <button type="button" class="btn btn-sm btn-danger mt-2" onclick="clearNewImage()">
+                        <i class="fas fa-times"></i> Remove
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Note:</strong> If you change product details significantly, it may require admin re-approval.
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="d-flex gap-3 justify-content-center mt-4">
+                <a href="{{ url_for('farmer.products') }}" class="btn btn-outline-secondary px-4">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-submit text-white px-5">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Character counter
+const description = document.getElementById('description');
+const charCount = document.getElementById('charCount');
+
+description.addEventListener('input', () => {
+    charCount.textContent = description.value.length;
+});
+
+// Image preview
+const imageInput = document.getElementById('imageInput');
+const newPreview = document.getElementById('newPreview');
+const previewImage = document.getElementById('previewImage');
+
+imageInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+            alert('File size must be less than 5MB');
+            imageInput.value = '';
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.src = e.target.result;
+            newPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+function clearNewImage() {
+    imageInput.value = '';
+    newPreview.style.display = 'none';
+}
+
+// Form submission
+const form = document.getElementById('editForm');
+form.addEventListener('submit', function() {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    submitBtn.disabled = true;
+});
+
+// Animate on load
+document.addEventListener('DOMContentLoaded', function() {
+    const formGroups = document.querySelectorAll('.mb-4');
+    formGroups.forEach((group, index) => {
+        group.style.opacity = '0';
+        group.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            group.style.transition = 'all 0.5s ease';
+            group.style.opacity = '1';
+            group.style.transform = 'translateY(0)';
+        }, index * 80);
+    });
+});
+</script>
+{% endblock %}

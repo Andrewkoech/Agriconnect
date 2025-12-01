@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}<title>Withdraw Funds - AgriConnect</title>{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="text-danger fw-bold mb-4">Withdraw Funds</h2>
+
+  <div class="card shadow-sm border-0 rounded-3 p-4">
+    <p><strong>Available Balance:</strong> Ksh {{ wallet.balance if wallet else 0 }}</p>
+
+    <form method="POST">
+      <div class="mb-3">
+        <label for="amount" class="form-label">Amount (Ksh)</label>
+        <input type="number" id="amount" name="amount" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number (M-Pesa)</label>
+        <input type="text" id="phone" name="phone" class="form-control" placeholder="07XXXXXXXX" required>
+      </div>
+
+      <button type="submit" class="btn btn-danger w-100">Withdraw</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
